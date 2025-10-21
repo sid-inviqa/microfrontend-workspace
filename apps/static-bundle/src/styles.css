@@ -1,0 +1,3 @@
+/* @tailwind base; <--- not needed for fragments */
+@tailwind components;
+@tailwind utilities;

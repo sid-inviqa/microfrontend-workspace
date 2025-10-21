@@ -1,0 +1,32 @@
+{
+  "name": "static-bundle",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:css && npm run build:client && npm run build:html",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
+    "build:client": "esbuild src/client.tsx --bundle --outfile=dist/bundle.js --minify --platform=browser --format=iife",
+    "build:html": "ts-node src/build-html.ts",
+    "dev": "npm run build && http-server dist -p 3020"
+  },
+  "dependencies": {
+    "@repo/react-remote": "*",
+    "@repo/ui": "*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.1",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.24.0",
+    "http-server": "^14.1.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "ts-node": "^10.9.2",
+    "typescript": "5.9.2"
+  }
+}

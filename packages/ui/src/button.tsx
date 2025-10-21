@@ -2,17 +2,16 @@
 
 import { ReactNode } from "react";
 
-interface ButtonProps {
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   className?: string;
-  appName: string;
 }
 
-export const Button = ({ children, className, appName }: ButtonProps) => {
+export const Button = ({ children, className, ...rest }: ButtonProps) => {
   return (
     <button
-      className={className}
-      onClick={() => alert(`Hello from your ${appName} app!`)}
+      className={`bg-violet-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-violet-50 hover:text-violet-600 transition-colors ${className}`}
+      {...rest}
     >
       {children}
     </button>

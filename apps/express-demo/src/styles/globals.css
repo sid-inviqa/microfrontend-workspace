@@ -1,0 +1,3 @@
+/* No @tailwind base as this conflicts with host app styles */
+@tailwind components;
+@tailwind utilities;

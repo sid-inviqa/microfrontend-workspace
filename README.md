@@ -1,135 +1,387 @@
-# Turborepo starter
+# Microfrontend Workspace
 
-This Turborepo starter is maintained by the Turborepo core team.
+A production-ready **Turborepo monorepo** demonstrating modern microfrontend architecture patterns with React, TypeScript, and various rendering strategies. This workspace showcases how to build, deploy, and orchestrate independently developed and deployed frontend applications.
 
-## Using this example
+## 🎯 Overview
 
-Run the following command:
+This project demonstrates three distinct microfrontend rendering patterns—all integrated into a unified Next.js host application. Each pattern is optimized for different use cases, from fully interactive server-side rendered apps to ultra-lightweight static content.
 
-```sh
-npx create-turbo@latest
+## ✨ Key Features
+
+- **🔌 True Microfrontend Architecture** - Independent development, deployment, and runtime integration
+- **⚡ Multiple Rendering Strategies** - SSR + Hydration, Pure SSR, and Static Generation
+- **📦 Shared Component Library** - Reusable UI components across all apps
+- **🎨 Consistent Styling** - Tailwind CSS 4 throughout the monorepo
+- **🛠️ Shared Configuration** - Centralized ESLint and TypeScript configs
+- **🚀 Production Ready** - Optimized builds with proper asset management
+- **📊 Turborepo** - Intelligent build caching and parallel execution
+
+## 📦 What's Inside?
+
+### Applications
+
+| App | Port | Description | Rendering Strategy |
+|-----|------|-------------|-------------------|
+| **[host](./apps/host)** | 3100 | Next.js 15 host application that orchestrates all microfrontends | Server Components + SSR |
+| **[express-demo](./apps/express-demo)** | 3005 | Express server with full SSR and client-side hydration | SSR + Hydration |
+| **[lambda-ssr-only](./apps/lambda-ssr-only)** | 3010 | Pure server-side rendering optimized for serverless | SSR Only (No JS) |
+| **[static-bundle](./apps/static-bundle)** | 3020 | Pre-built static HTML with client hydration | Static + Hydration |
+
+### Packages
+
+| Package | Description |
+|---------|-------------|
+| **[@repo/react-remote](./packages/react-remote)** | Core microfrontend orchestration library with `RemoteAppHost`, `RemoteAppServer`, and `RemoteAppClient` |
+| **[@repo/ui](./packages/ui)** | Shared React component library (Button, Card, Code components) |
+| **[@repo/eslint-config](./packages/eslint-config)** | Shared ESLint configurations for React and Next.js applications |
+| **[@repo/typescript-config](./packages/typescript-config)** | Shared TypeScript configurations for various project types |
+
+### Technology Stack
+
+- **React 19** - UI library with concurrent features and Server Components
+- **Next.js 15** - React framework with App Router (host application)
+- **TypeScript 5.9** - Type-safe development across all apps
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Turborepo** - High-performance build system for monorepos
+- **esbuild** - Fast JavaScript bundler
+- **Express 4** - Lightweight web server framework
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 20+ installed
+- npm (comes with Node.js)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd microfrontend-workspace
+
+# Install dependencies
+npm install
 ```
 
-## What's inside?
+### Development
 
-This Turborepo includes the following packages/apps:
+Start all applications in development mode:
 
-### Apps and Packages
+```bash
+# Terminal 1: Express Demo (SSR + Hydration)
+npm run dev --workspace=express-demo
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+# Terminal 2: Lambda SSR Only (Pure SSR)
+npm run dev --workspace=lambda-ssr-only
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+# Terminal 3: Static Bundle (Static + Hydration)
+npm run dev --workspace=static-bundle
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
+# Terminal 4: Host App (Next.js)
+npm run dev --workspace=host-app
 ```
-cd my-turborepo
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
+Then open <http://localhost:3100> to see the host app with all microfrontends integrated.
+
+### Quick Start (Single App)
+
+```bash
+# Start just one app for testing
+npm run dev --workspace=express-demo
+
+# Visit http://localhost:3005
+```
+
+### Production Build
+
+```bash
+# Build all apps and packages
+npm run build
+
+# Or build specific apps
+npm run build --workspace=express-demo
+npm run build --workspace=host-app
+```
+
+### Using Turborepo
+
+```bash
+# Build everything with Turborepo (uses caching)
 turbo build
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
+# Build with filtering
+turbo build --filter=host-app
+
+# Run dev for specific app
+turbo dev --filter=express-demo
 ```
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 🏗️ Architecture
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+```text
+┌─────────────────────────────────────────────────────────────────┐
+│                     Host App (Next.js 15)                       │
+│                     http://localhost:3100                       │
+│                                                                 │
+│  ┌────────────────────────────────────────────────────────┐    │
+│  │              RemoteAppHost Components                  │    │
+│  │  Orchestrate and compose remote microfrontends         │    │
+│  └────────────────────────────────────────────────────────┘    │
+│           │                │                │                   │
+└───────────┼────────────────┼────────────────┼───────────────────┘
+            │                │                │
+            ▼                ▼                ▼
+┌──────────────────┐ ┌──────────────┐ ┌───────────────────┐
+│  Express Demo    │ │ Lambda SSR   │ │  Static Bundle    │
+│  :3005           │ │ Only :3010   │ │  :3020            │
+├──────────────────┤ ├──────────────┤ ├───────────────────┤
+│ SSR + Hydration  │ │ SSR Only     │ │ Static + Hydration│
+│ Interactive      │ │ Zero JS      │ │ CDN Optimized     │
+│ Dynamic Data     │ │ Serverless   │ │ Pre-rendered      │
+└──────────────────┘ └──────────────┘ └───────────────────┘
+         │                  │                   │
+         └──────────────────┴───────────────────┘
+                            │
+                            ▼
+              ┌──────────────────────────────┐
+              │   Shared Packages            │
+              ├──────────────────────────────┤
+              │ • @repo/react-remote         │
+              │ • @repo/ui                   │
+              │ • @repo/eslint-config        │
+              │ • @repo/typescript-config    │
+              └──────────────────────────────┘
 ```
 
-### Remote Caching
+## 🎯 Microfrontend Patterns Explained
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+### 1. **Express Demo** (SSR + Hydration)
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+**Best for**: Dynamic content that needs SEO and interactivity
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+- Server renders React components to HTML on each request
+- Client hydrates the HTML for full interactivity
+- Perfect for user dashboards, dynamic forms, and interactive widgets
 
+### 2. **Lambda SSR Only** (Pure SSR)
+
+**Best for**: Content-heavy pages without client interaction
+
+- Pure server-side rendering with zero client JavaScript
+- Ultra-fast load times and minimal payload
+- Ideal for blog posts, documentation, status pages, and serverless environments
+
+### 3. **Static Bundle** (Static + Hydration)
+
+**Best for**: Pre-buildable content that needs interactivity
+
+- Pre-rendered HTML at build time
+- Client hydration for interactivity
+- Perfect for marketing pages, landing pages, and CDN-cached content
+
+## 🔌 How It Works
+
+### Remote App Integration
+
+Each microfrontend exposes an HTML endpoint that returns a complete HTML fragment with embedded styles and scripts:
+
+```html
+<link rel="stylesheet" href="/public/styles.css">
+<div id="remote-app-id">
+  <!-- Server-rendered React component HTML -->
+</div>
+<script>
+  var REMOTE_APP_SERVICE_PROPS = {...};
+</script>
+<script src="/public/bundle.js"></script>
 ```
-cd my-turborepo
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
+The host app uses `RemoteAppHost` to fetch and render these fragments:
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+```tsx
+import RemoteAppHost from "@repo/react-remote/remote-app-host";
+
+export default function Page() {
+  return (
+    <RemoteAppHost 
+      url="http://localhost:3005"
+      pathRewriteMap={{
+        "/public": "http://localhost:3005/public"
+      }}
+    />
+  );
+}
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+## 📁 Project Structure
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
+```text
+microfrontend-workspace/
+├── apps/
+│   ├── express-demo/          # Express server with SSR + hydration
+│   ├── lambda-ssr-only/       # Pure SSR for serverless
+│   ├── static-bundle/         # Pre-built static HTML
+│   └── host/                  # Next.js host application
+├── packages/
+│   ├── react-remote/          # Core microfrontend library
+│   ├── ui/                    # Shared React components
+│   ├── eslint-config/         # Shared ESLint configurations
+│   └── typescript-config/     # Shared TypeScript configurations
+├── turbo.json                 # Turborepo configuration
+└── package.json               # Root package.json
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+## 💡 Use Cases
+
+This architecture is ideal for:
+
+- **Large-scale applications** - Multiple teams working independently
+- **Gradual migrations** - Migrating from monoliths piece by piece
+- **Multi-brand platforms** - Different compositions for different customers
+- **A/B testing** - Deploy different versions independently
+- **Performance optimization** - Choose the right rendering strategy per feature
+- **Team autonomy** - Independent deployment cycles
+
+## 🚀 Deployment
+
+### Individual Apps
+
+Each app can be deployed independently:
+
+```bash
+# Express Demo → Docker, AWS ECS, Cloud Run
+# Lambda SSR Only → AWS Lambda, Cloudflare Workers, Vercel Functions
+# Static Bundle → S3, Cloudflare Pages, Netlify
+# Host App → Vercel, Netlify, AWS Amplify
 ```
 
-## Useful Links
+### Example: Deploy Static Bundle to S3
 
-Learn more about the power of Turborepo:
+```bash
+npm run build --workspace=static-bundle
+aws s3 sync apps/static-bundle/dist s3://your-bucket/microfrontend/
+```
+
+### Example: Deploy Host to Vercel
+
+```bash
+cd apps/host
+vercel --prod
+```
+
+## 🛠️ Available Scripts
+
+### Workspace Level
+
+```bash
+npm run build              # Build all apps and packages
+npm run dev               # Start all apps in dev mode
+npm run lint              # Lint all packages
+```
+
+### App Specific
+
+```bash
+npm run dev --workspace=express-demo      # Start Express demo
+npm run build --workspace=host-app        # Build Next.js host
+npm run lint --workspace=host-app         # Lint specific app
+```
+
+### Turborepo Commands
+
+```bash
+turbo build                              # Build with caching
+turbo build --filter=host-app            # Build specific app
+turbo dev --filter=express-demo          # Dev mode for one app
+turbo build --force                      # Force rebuild (ignore cache)
+```
+
+## 🧪 Testing the System
+
+1. Start all four applications (see [Development](#development) section)
+2. Open <http://localhost:3100> in your browser
+3. You should see the host app with three embedded microfrontends
+4. Each microfrontend is loaded from its independent server
+5. Try the interactive counter in Express Demo and Static Bundle
+6. View the dynamic data in Lambda SSR Only
+
+## 📚 Documentation
+
+Each app has comprehensive documentation:
+
+- [Host App Documentation](./apps/host/README.md)
+- [Express Demo Documentation](./apps/express-demo/README.md)
+- [Lambda SSR Only Documentation](./apps/lambda-ssr-only/README.md)
+- [Static Bundle Documentation](./apps/static-bundle/README.md)
+
+## 🔧 Configuration
+
+### Shared ESLint Config
+
+All apps use centralized ESLint configurations:
+
+- `@repo/eslint-config/react-internal` - For React apps
+- `@repo/eslint-config/next-js` - For Next.js apps
+- `@repo/eslint-config/base` - Base configuration
+
+### Shared TypeScript Config
+
+All apps extend shared TypeScript configurations:
+
+- `@repo/typescript-config/react-library.json` - For React apps
+- `@repo/typescript-config/nextjs.json` - For Next.js apps
+- `@repo/typescript-config/base.json` - Base configuration
+
+## 🤝 Contributing
+
+Each app follows consistent patterns:
+
+1. TypeScript strict mode enabled
+2. Tailwind CSS for styling
+3. Shared UI components from `@repo/ui`
+4. ESLint and TypeScript configs from shared packages
+5. Comprehensive README documentation
+
+### Future Enhancements
+
+- **JSON Response Format**: Add optional JSON response format (when `Accept: application/json` header is present) that returns structured data:
+
+  ```json
+  {
+    "html": "<div>...</div>",
+    "css": ["http://localhost:3005/public/styles.css"],
+    "js": ["http://localhost:3005/public/bundle.js"],
+    "meta": {
+      "id": "remote-app-id",
+      "version": "1.0.0"
+    }
+  }
+  ```
+
+  This would provide more flexibility for different integration patterns and make it easier to parse the response programmatically.
+
+## 📖 Learn More
+
+### Microfrontend Resources
+
+- [Micro Frontends Pattern](https://martinfowler.com/articles/micro-frontends.html)
+- [Module Federation vs Runtime Integration](https://www.angulararchitects.io/en/blog/multi-framework-and-version-micro-frontends-with-module-federation-your-4-steps-guide/)
+
+### Technology Resources
+
+- [React 19 Documentation](https://react.dev/)
+- [Next.js 15 Documentation](https://nextjs.org/docs)
+- [Turborepo Documentation](https://turbo.build/repo/docs)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+### Turborepo Features
 
 - [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
 - [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
 - [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
 - [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+
+## 📄 License
+
+This project is a demonstration of microfrontend architecture patterns.

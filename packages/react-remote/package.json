@@ -1,0 +1,47 @@
+{
+  "name": "@repo/react-remote",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./remote-app-service": {
+      "types": "./dist/remote-app-service.d.ts",
+      "default": "./dist/remote-app-service.js"
+    },
+    "./remote-app-client": {
+      "types": "./dist/remote-app-client.d.ts",
+      "default": "./dist/remote-app-client.js"
+    },
+    "./remote-app-server": {
+      "types": "./dist/remote-app-server.d.ts",
+      "default": "./dist/remote-app-server.js"
+    },
+    "./remote-app-host": {
+      "types": "./dist/remote-app-host.d.ts",
+      "default": "./dist/remote-app-host.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint . --max-warnings 0",
+    "generate:component": "turbo gen react-component",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/express": "^4.17.13",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.1",
+    "eslint": "^9.34.0",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}
